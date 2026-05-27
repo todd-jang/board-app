@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Board | Modern Community</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent-color: #38bdf8;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.1) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 100px;
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-top: 20px;
+        }
+
+        .footer-info {
+            margin-top: 40px; 
+            color: var(--text-secondary); 
+            font-style: italic;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .spec-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .spec-item h4 {
+            margin: 0 0 10px 0;
+            font-size: 1rem;
+            color: var(--accent-color);
+        }
+
+        .spec-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .importance {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: #38bdf8;
+            color: #0f172a;
+            margin-left: 8px;
+            vertical-align: middle;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .importance.critical {
+            background: #f87171;
+        }
+
+        .section-title {
+            margin-top: 40px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            padding-bottom: 10px;
+        }
+
+        .post-list {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .post-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .post-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .post-title {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 15px;
+        }
+
+        .category-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .post-preview {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 10px 0 0 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .status-message {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 20px;
+        }
+        
+        .error-message {
+            text-align: center;
+            color: #f87171;
+            padding: 20px;
+        }
+
+        /* Modals & Forms */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.8); 
+            -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; width: 90%; max-width: 600px; padding: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute; top: 20px; right: 20px; background: none; border: none;
+            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer;
+        }
+        .close-btn:hover { color: #f87171; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.9rem; }
+        .form-control {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+            color: var(--text-primary); font-family: inherit; box-sizing: border-box;
+        }
+        .form-control:focus { outline: none; border-color: var(--accent-color); }
+        .btn {
+            background: var(--accent-color); color: #0f172a; border: none;
+            padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer;
+        }
+        .btn:hover { background: #7dd3fc; }
+        .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+        .header-actions { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-top: 40px; }
+        .header-actions .section-title { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+        .comments-section { margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .comment-item { background: rgba(255,255,255,0.02); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .comment-meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+        .comment-form-container { margin-top: 20px; }
+        .comment-input-margin { margin-bottom: 10px; }
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Premium Board</h1>
+            <p class="welcome-text">Experience the future of community interaction.</p>
+            <div class="status-badge">Backend Connected</div>
+        </header>
+
+        <main class="glass-card">
+            <h2>Welcome Back</h2>
+            <p>Your premium dashboard is being initialized. Soon you'll be able to create posts, share files, and engage with the community in a seamless, high-performance environment.</p>
+            
+            <section class="vray-specs">
+                <h3 class="section-title">V-Ray Rendering Workstation Specs</h3>
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <h4>CPU <span class="importance">High</span></h4>
+                        <p>AMD Ryzen 9 7950X / Intel i9-14900K</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>RAM <span class="importance critical">Critical</span></h4>
+                        <p>64GB+ (High-Res Textures Support)</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>GPU <span class="importance">High</span></h4>
+                        <p>NVIDIA RTX 4090 (24GB VRAM)</p>
+                    </div>
+                    <div class="spec-item">
+                        <h4>Storage</h4>
+                        <p>NVMe M.2 SSD 1TB+</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recent-posts">
+                <div class="header-actions">
+                    <h3 class="section-title">Recent Discussions</h3>
+                    <button class="btn btn-sm" onclick="openCreateModal()">Create Post</button>
+                </div>
+                <div class="post-list" id="postList">
+                    <!-- Posts will be loaded here dynamically -->
+                    <div class="status-message">
+                        Loading discussions...
+                    </div>
+                </div>
+            </section>
+
+            <div class="footer-info">
+                Current Version: 0.0.1-SNAPSHOT | Spring Boot 3.4.0
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal-overlay" id="createPostModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+            <h2>Create New Discussion</h2>
+            <form id="createPostForm" onsubmit="handleCreatePost(event)">
+                <div class="form-group">
+                    <label for="postTitle">Title</label>
+                    <input type="text" class="form-control" id="postTitle" title="Title" placeholder="Post Title" required>
+                </div>
+                <div class="form-group">
+                    <label for="postAuthor">Author</label>
+                    <input type="text" class="form-control" id="postAuthor" title="Author" placeholder="Author Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="postCategory">Category</label>
+                    <select class="form-control" id="postCategory" title="Category" required>
+                        <option value="notice">Notice</option>
+                        <option value="discussion">Discussion</option>
+                        <option value="question">Question</option>
+                        <option value="tip">Tip</option>
+                        <option value="showcase">Showcase</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">Content</label>
+                    <textarea class="form-control" id="postContent" rows="5" title="Content" placeholder="Post Content" required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Post</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Post Modal -->
+    <div class="modal-overlay" id="viewPostModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeViewModal()">&times;</button>
+            <div id="postDetailsContent">
+                <!-- Loaded dynamically -->
+            </div>
+            
+            <div class="comments-section">
+                <h3>Comments</h3>
+                <div id="commentsList">
+                    <!-- Loaded dynamically -->
+                </div>
+                <form id="addCommentForm" onsubmit="handleAddComment(event)" class="comment-form-container">
+                    <input type="hidden" id="commentPostId">
+                    <div class="form-group">
+                        <label for="commentAuthor" class="visually-hidden">Name</label>
+                        <input type="text" class="form-control comment-input-margin" id="commentAuthor" title="Name" placeholder="Your Name" required>
+                        <label for="commentContent" class="visually-hidden">Comment</label>
+                        <textarea class="form-control" id="commentContent" rows="2" title="Comment" placeholder="Write a comment..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-sm">Add Comment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchPosts();
+        });
+
+        async function fetchPosts() {
+            try {
+                const response = await fetch('/api/posts');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch posts');
+                }
+                const posts = await response.json();
+                renderPosts(posts);
+            } catch (error) {
+                console.error('Error fetching posts:', error);
+                document.getElementById('postList').innerHTML = `
+                    <div class="error-message">
+                        Error loading discussions. Make sure the backend is running.
+                    </div>
+                `;
+            }
+        }
+
+        function renderPosts(posts) {
+            const postList = document.getElementById('postList');
+            
+            if (posts.length === 0) {
+                postList.innerHTML = `
+                    <div class="status-message">
+                        No discussions found. Be the first to post!
+                    </div>
+                `;
+                return;
+            }
+
+            postList.innerHTML = posts.map(post => `
+                <div class="post-item" onclick="viewPost(${post.id})">
+                    <div class="post-header">
+                        <h4 class="post-title">
+                            <span class="category-badge">${post.category}</span>
+                            ${post.title}
+                        </h4>
+                    </div>
+                    <div class="post-meta">
+                        <span>By: ${post.author}</span>
+                        <span>Views: ${post.views}</span>
+                        <span>${new Date(post.createdAt).toLocaleDateString()}</span>
+                    </div>
+                    <p class="post-preview">${post.content}</p>
+                </div>
+            `).join('');
+        }
+
+        function openCreateModal() { document.getElementById('createPostModal').classList.add('active'); }
+        function closeCreateModal() { document.getElementById('createPostModal').classList.remove('active'); }
+        function closeViewModal() { document.getElementById('viewPostModal').classList.remove('active'); fetchPosts(); }
+
+        async function handleCreatePost(event) {
+            event.preventDefault();
+            const post = {
+                title: document.getElementById('postTitle').value,
+                author: document.getElementById('postAuthor').value,
+                category: document.getElementById('postCategory').value,
+                content: document.getElementById('postContent').value
+            };
+            try {
+                const response = await fetch('/api/posts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(post)
+                });
+                if (response.ok) {
+                    closeCreateModal();
+                    document.getElementById('createPostForm').reset();
+                    fetchPosts();
+                }
+            } catch (error) { console.error('Error creating post:', error); }
+        }
+
+        async function viewPost(id) {
+            try {
+                const response = await fetch(`/api/posts/${id}`);
+                if (response.ok) {
+                    const post = await response.json();
+                    
+                    document.getElementById('postDetailsContent').innerHTML = `
+                        <h2>${post.title}</h2>
+                        <div class="post-meta" style="margin-bottom: 20px;">
+                            <span><span class="category-badge">${post.category}</span></span>
+                            <span>By: ${post.author}</span>
+                            <span>Views: ${post.views}</span>
+                            <span>${new Date(post.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <div style="line-height: 1.6;">${post.content}</div>
+                    `;
+                    
+                    document.getElementById('commentPostId').value = post.id;
+                    
+                    const commentsList = document.getElementById('commentsList');
+                    if (post.comments && post.comments.length > 0) {
+                        commentsList.innerHTML = post.comments.map(c => `
+                            <div class="comment-item">
+                                <div class="comment-meta">${c.author} &bull; ${new Date(c.createdAt).toLocaleDateString()}</div>
+                                <div>${c.content}</div>
+                            </div>
+                        `).join('');
+                    } else {
+                        commentsList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">No comments yet. Be the first!</p>';
+                    }
+                    
+                    document.getElementById('viewPostModal').classList.add('active');
+                }
+            } catch (error) { console.error('Error viewing post:', error); }
+        }
+
+        async function handleAddComment(event) {
+            event.preventDefault();
+            const postId = document.getElementById('commentPostId').value;
+            const comment = {
+                author: document.getElementById('commentAuthor').value,
+                content: document.getElementById('commentContent').value
+            };
+            try {
+                const response = await fetch(`/api/posts/${postId}/comments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(comment)
+                });
+                if (response.ok) {
+                    document.getElementById('commentAuthor').value = '';
+                    document.getElementById('commentContent').value = '';
+                    viewPost(postId); // reload post details to show new comment
+                }
+            } catch (error) { console.error('Error adding comment:', error); }
+        }
+    </script>
+</body>
+</html>
