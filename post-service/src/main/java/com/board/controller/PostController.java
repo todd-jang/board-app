@@ -1,9 +1,7 @@
 package com.board.controller;
 
 import com.board.entity.Post;
-import com.board.entity.Comment;
 import com.board.repository.PostRepository;
-import com.board.repository.CommentRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +13,9 @@ import java.util.List;
 public class PostController {
 
     private final PostRepository postRepository;
-    private final CommentRepository commentRepository;
 
-    public PostController(PostRepository postRepository, CommentRepository commentRepository) {
+    public PostController(PostRepository postRepository) {
         this.postRepository = postRepository;
-        this.commentRepository = commentRepository;
     }
 
     @GetMapping
@@ -43,11 +39,4 @@ public class PostController {
         return ResponseEntity.ok(postRepository.save(post));
     }
 
-    @PostMapping("/{id}/comments")
-    public ResponseEntity<Comment> addComment(@PathVariable @org.springframework.lang.NonNull Long id, @RequestBody Comment comment) {
-        return postRepository.findById(id).map(post -> {
-            comment.setPost(post);
-            return ResponseEntity.ok(commentRepository.save(comment));
-        }).orElse(ResponseEntity.notFound().build());
-    }
 }
